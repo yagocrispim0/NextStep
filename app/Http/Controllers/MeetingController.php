@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Enums\UserRole;
 use App\Models\Meeting;
-use Illuminate\Http\Request;
 
 class MeetingController extends Controller
 {
