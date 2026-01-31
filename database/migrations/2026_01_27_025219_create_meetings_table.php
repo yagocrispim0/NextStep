@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('meetings', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('student_id')->constrained('students')->onDelete('cascade');
+            $table->dateTime('date');
+            $table->integer('duration_minutes');
+            $table->text('notes')->nullable();
+            $table->dateTime('scheduled_at')->useCurrent();
             $table->timestamps();
         });
     }

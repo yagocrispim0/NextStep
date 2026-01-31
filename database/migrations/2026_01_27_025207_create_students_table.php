@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('students', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('teacher_id')->constrained('users')->onDelete('cascade');
+            $table->string('name');
+            $table->string('group');
+            $table->text('knowledge_gaps')->nullable();
+            $table->text('performance_gaps')->nullable();
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
     }

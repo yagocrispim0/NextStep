@@ -79,6 +79,6 @@ class User extends Authenticatable
     // Teacher - get all students assigned to the teacher
     public function students(): HasMany
     {
-        return $this->hasMany(Student::class, 'user_id');    
+        return $this->hasMany(Student::class, 'teacher_id');    
     }
 }
