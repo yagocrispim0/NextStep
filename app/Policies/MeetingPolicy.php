@@ -13,7 +13,7 @@ class MeetingPolicy
      */
     public function viewAny(User $user): bool
     {
-        return false;
+        return $user->isAdmin() || $user->isCoordinator() || $user->isTeacher();
     }
 
     /**
@@ -45,7 +45,7 @@ class MeetingPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->isAdmin() || $user->isTeacher();
     }
 
     /**
@@ -53,7 +53,7 @@ class MeetingPolicy
      */
     public function update(User $user, Meeting $meeting): bool
     {
-        return false;
+        return $this->view($user, $meeting);
     }
 
     /**
@@ -61,7 +61,7 @@ class MeetingPolicy
      */
     public function delete(User $user, Meeting $meeting): bool
     {
-        return false;
+        return $this->view($user, $meeting);
     }
 
     /**
