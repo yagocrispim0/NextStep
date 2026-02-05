@@ -45,13 +45,21 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => \App\Enums\UserRole::class,
         ];
     }
 
     // Check if the user has admin, teacher or coordinator role
     public function isAdmin(): bool
     {
-        return $this->role === \App\Enums\UserRole::ADMIN->value;
+        // 1. Check if it's the Enum object
+        if ($this->role === \App\Enums\UserRole::ADMIN) return true;
+
+        // 2. Check the raw value if it's a Backed Enum
+        if (isset($this->role->value) && $this->role->value === 99) return true;
+
+        // 3. Final check for raw integer or string '99'
+        return $this->role == 99;
     }
 
     public function isCoordinator(): bool

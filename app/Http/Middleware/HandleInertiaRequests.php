@@ -32,7 +32,18 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user(),
+                'user' => function () use ($request) {
+                    if (! $request->user()) return null;
+
+                    return [
+                        'id' => $request->user()->id,
+                        'name' => $request->user()->name,
+                        'role' => $request->user()->role,
+                        // Calling the method directly and forcing a boolean
+                        'is_admin' => (bool) $request->user()->isAdmin(),
+                        'is_coordinator' => (bool) $request->user()->isCoordinator(),
+                    ];
+                },
             ],
         ];
     }

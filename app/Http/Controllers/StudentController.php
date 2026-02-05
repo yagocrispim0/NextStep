@@ -81,6 +81,8 @@ class StudentController extends Controller
         $student = Student::with('teacher')->findOrFail($id);
         $this->authorize('view', $student);
 
+        $student->load(['meetings' => function ($query) {$query->latest();} , 'teacher']);
+
         return Inertia::render('Students/Show', [
             'student' => $student,
         ]);

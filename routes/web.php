@@ -33,7 +33,7 @@ Route::resource('students', StudentController::class)->middleware('auth', 'verif
 
 // Meeting routes
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('meetings', MeetingController::class)->only(['store', 'update', 'destroy']);
 });
 
